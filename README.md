@@ -63,6 +63,15 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 You can find more details in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
+## API error handling
+
+ResearchRepo-API returns errors as `{"error": {"code", "message", "details"}}`.
+`src/services/api.js`'s shared axios response interceptor normalizes that
+onto `error.response.data.error` and `error.response.data.message` as
+plain strings, so existing `error.response?.data?.error || error.response?.data?.message`
+call sites throughout the app keep working unchanged. Code that wants the
+machine-readable `code`/`details` can read `error.response.data.errorInfo`.
+
 ## Usage
 
 - **Uploading/Managing Research:** Navigate to the relevant section to upload new research, update tracking info, and view/download manuscripts and abstracts.
