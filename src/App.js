@@ -13,11 +13,11 @@ import Collection from "./pages/collection";
 import ManagePapers from "./pages/managepapers";
 import ManageCollege from "./pages/managecollege";
 import ManageProgram from "./pages/manageprogram";
-import { CssBaseline } from "@mui/material";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import KnowledgeGraph from "./pages/knowledgegraph";
 import { ModalProvider } from "./context/modalcontext";
 import { AuthProvider } from "./context/AuthContext";
+import { ThemeModeProvider } from "./context/ThemeModeContext";
 import MainDash from "./pages/maindash";
 import PubDash from "./pages/pubdash";
 import DisplayResearchInfo from "./pages/displayresearchinfo";
@@ -33,10 +33,10 @@ function App() {
   const isLoggedIn = !!localStorage.getItem("token");
 
   return (
+    <ThemeModeProvider>
     <Router>
       <AuthProvider>
         <ModalProvider>
-          <CssBaseline />
           <Routes>
             {/* Public routes */}
             <Route path='/' element={<Home />} />
@@ -215,6 +215,7 @@ function App() {
         </ModalProvider>
       </AuthProvider>
     </Router>
+    </ThemeModeProvider>
   );
 }
 

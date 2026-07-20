@@ -4,6 +4,7 @@ import Navbar from "../components/navbar";
 import { Box } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import HeaderWithBackButton from "../components/Header";
+import ForceLightTheme from "../components/ForceLightTheme";
 
 const EngageDash = () => {
   const [dashUrl, setDashUrl] = useState(null);
@@ -65,7 +66,7 @@ const EngageDash = () => {
   }
 
   return (
-    <>
+    <ForceLightTheme>
       <Navbar />
       <Box
         sx={{
@@ -102,7 +103,7 @@ const EngageDash = () => {
           />
         </Box>
       </Box>
-    </>
+    </ForceLightTheme>
   );
 };
 

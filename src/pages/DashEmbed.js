@@ -8,6 +8,7 @@ import TrackChangesIcon from "@mui/icons-material/TrackChanges";
 import FlagIcon from "@mui/icons-material/Flag";
 import SupervisedUserCircleIcon from "@mui/icons-material/SupervisedUserCircle";
 import { useAuth } from "../context/AuthContext";
+import ForceLightTheme from "../components/ForceLightTheme";
 import newBG from "../assets/vertical_bar_bg.jpg";
 
 const DashEmbed = () => {
@@ -154,7 +155,7 @@ const DashEmbed = () => {
   };
 
   return (
-    <>
+    <ForceLightTheme>
       <Box
         sx={{
           display: "flex",
@@ -319,7 +320,7 @@ const DashEmbed = () => {
           </Box>
         </Box>
       </Box>
-    </>
+    </ForceLightTheme>
   );
 };
 

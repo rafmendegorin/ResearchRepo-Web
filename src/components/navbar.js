@@ -5,6 +5,8 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import PriorityHighIcon from "@mui/icons-material/PriorityHigh";
 import LogoutIcon from "@mui/icons-material/Logout";
 import LoginIcon from "@mui/icons-material/Login";
+import Brightness4Icon from "@mui/icons-material/Brightness4";
+import Brightness7Icon from "@mui/icons-material/Brightness7";
 import { isMobile } from "react-device-detect";
 import {
   AppBar,
@@ -31,11 +33,13 @@ import navLogo from "../assets/MMCL_Logo_Nav.png";
 import LoginModal from "./loginmodal";
 import { useAuth } from "../context/AuthContext";
 import { useModalContext } from "../context/modalcontext";
+import { useThemeMode } from "../context/ThemeModeContext";
 import api from "../services/api";
 
 const Navbar = () => {
   const { user, logout } = useAuth();
   const theme = useTheme();
+  const { mode, toggleMode } = useThemeMode();
   const isLoggedIn = !!user;
   const isSizeMobile = useMediaQuery("(max-width:600px)");
 
@@ -353,7 +357,7 @@ const Navbar = () => {
     <AppBar
       position='fixed'
       sx={{
-        backgroundColor: "#FFF",
+        backgroundColor: "background.paper",
         height: {
           xs: "3rem",
           sm: "3.5rem",
@@ -455,7 +459,14 @@ const Navbar = () => {
         </Box>
 
         {/*Navigation Buttons*/}
-        <Box sx={{ display: { xs: "none", md: "flex" }, gap: 3 }}>
+        <Box sx={{ display: { xs: "none", md: "flex" }, gap: 3, alignItems: "center" }}>
+          <IconButton
+            onClick={toggleMode}
+            aria-label='Toggle dark mode'
+            sx={{ color: "#CA031B" }}
+          >
+            {mode === "dark" ? <Brightness7Icon /> : <Brightness4Icon />}
+          </IconButton>
           {!isLoggedIn ? (
             <Box
               sx={{
@@ -661,6 +672,25 @@ const Navbar = () => {
                 </Typography>
               </MenuItem>
             ))}
+
+            <Divider sx={{ borderColor: "#FFFFF" }} />
+            <MenuItem
+              onClick={() => {
+                toggleMode();
+                handleCloseNavMenu();
+              }}
+            >
+              <ListItemIcon>
+                {mode === "dark" ? (
+                  <Brightness7Icon sx={{ color: "#FFF" }} />
+                ) : (
+                  <Brightness4Icon sx={{ color: "#FFF" }} />
+                )}
+              </ListItemIcon>
+              <Typography textAlign='center' sx={{ color: "#FFF" }}>
+                {mode === "dark" ? "Light Mode" : "Dark Mode"}
+              </Typography>
+            </MenuItem>
 
             {isLoggedIn && (
               <>

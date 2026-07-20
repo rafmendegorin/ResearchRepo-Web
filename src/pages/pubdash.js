@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import homeBg from "../assets/home_bg.png";
 import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import HeaderWithBackButton from "../components/Header";
+import ForceLightTheme from "../components/ForceLightTheme";
 
 const PubDash = () => {
   const [loading, setLoading] = useState(true);
@@ -34,7 +35,7 @@ const PubDash = () => {
   }, []);
 
   return (
-    <>
+    <ForceLightTheme>
       <Box sx={{ margin: 0, padding: 0, height: "85vh" }}>
         <Navbar />
         <Box
@@ -89,7 +90,7 @@ const PubDash = () => {
           </Box>
         </Box>
       </Box>
-    </>
+    </ForceLightTheme>
   );
 };
 

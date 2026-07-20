@@ -3,6 +3,7 @@ import api from "../services/api";
 import { Box } from "@mui/material";
 import Navbar from "../components/navbar";
 import { useNavigate } from "react-router-dom";
+import ForceLightTheme from "../components/ForceLightTheme";
 
 const ProgDash = () => {
   const [dashUrl, setDashUrl] = useState(null);
@@ -66,7 +67,7 @@ const ProgDash = () => {
   }
 
   return (
-    <>
+    <ForceLightTheme>
       <Navbar />
       <Box
         sx={{
@@ -105,7 +106,7 @@ const ProgDash = () => {
           />
         </Box>
       </Box>
-    </>
+    </ForceLightTheme>
   );
 };
 
