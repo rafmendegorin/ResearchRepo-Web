@@ -4,6 +4,7 @@ import Navbar from "../components/navbar";
 import { Box } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import HeaderWithBackButton from "../components/Header";
+import LoadingIndicator from "../components/LoadingIndicator";
 
 const EngageDash = () => {
   const [dashUrl, setDashUrl] = useState(null);
@@ -61,7 +62,7 @@ const EngageDash = () => {
   }
 
   if (!dashUrl) {
-    return <div>Loading Dash app...</div>;
+    return <LoadingIndicator fullScreen message="Loading dashboard..." />;
   }
 
   return (

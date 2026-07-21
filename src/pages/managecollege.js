@@ -23,6 +23,7 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import ErrorIcon from "@mui/icons-material/Error";
 import AddIcon from "@mui/icons-material/Add";
 import { toast } from "react-hot-toast";
+import LoadingIndicator from "../components/LoadingIndicator";
 
 const ManageCollege = () => {
   const [colleges, setColleges] = useState([]);
@@ -347,7 +348,7 @@ const ManageCollege = () => {
               }}
             >
               {loading ? (
-                <Typography>Loading users...</Typography>
+                <LoadingIndicator message="Loading colleges..." />
               ) : (
                 <Box sx={{ flex: 1, overflow: "hidden" }}>
                   <Virtuoso

@@ -30,6 +30,7 @@ import HeaderWithBackButton from "../components/Header";
 import AddIcon from "@mui/icons-material/Add";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import BulkUploadPaperModal from "../components/bulkuploadpapermodal";
+import LoadingIndicator from "../components/LoadingIndicator";
 
 // Debounce function to limit rapid state updates
 const useDebounce = (value, delay) => {
@@ -944,7 +945,7 @@ const Collection = () => {
                     >
                       <Box sx={{ flex: 1, overflow: "hidden" }}>
                         {loading ? (
-                          <Typography>Loading...</Typography>
+                          <LoadingIndicator message="Loading research..." />
                         ) : (
                           <Virtuoso
                             style={{ height: "100%" }}

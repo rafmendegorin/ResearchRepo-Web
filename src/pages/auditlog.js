@@ -20,6 +20,7 @@ import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import api from "../services/api";
 import { Virtuoso } from "react-virtuoso";
 import HeaderWithBackButton from "../components/Header";
+import LoadingIndicator from "../components/LoadingIndicator";
 
 const DisplayAuditLog = () => {
   const navigate = useNavigate();
@@ -545,7 +546,7 @@ const DisplayAuditLog = () => {
                         }}
                       >
                         {loading ? (
-                          <Typography>Loading...</Typography>
+                          <LoadingIndicator message="Loading audit logs..." />
                         ) : (
                           <>
                             {/* Table Header */}

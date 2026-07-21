@@ -3,7 +3,7 @@ import Navbar from "../components/navbar";
 import { isMobile } from "react-device-detect";
 import DynamicTimeline from "../components/Timeline";
 import StatusUpdateButton from "../components/StatusUpdateButton";
-import { CircularProgress } from "@mui/material";
+import LoadingIndicator from "../components/LoadingIndicator";
 import {
   Box,
   Button,
@@ -901,7 +901,9 @@ const DisplayResearchInfo = () => {
                 width: "100%", // Ensure Grid also expands fully
               }}
             >
-              {data && data.dataset && data.dataset.length > 0 ? (
+              {loading ? (
+                <LoadingIndicator message="Loading research information..." />
+              ) : data && data.dataset && data.dataset.length > 0 ? (
                 data.dataset.map((item, index) => (
                   <Box key={index} sx={{ width: "90%" }}>
                     {!isEditMode ? (

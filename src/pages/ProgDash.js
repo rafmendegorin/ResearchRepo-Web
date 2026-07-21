@@ -3,6 +3,7 @@ import api from "../services/api";
 import { Box } from "@mui/material";
 import Navbar from "../components/navbar";
 import { useNavigate } from "react-router-dom";
+import LoadingIndicator from "../components/LoadingIndicator";
 
 const ProgDash = () => {
   const [dashUrl, setDashUrl] = useState(null);
@@ -62,7 +63,7 @@ const ProgDash = () => {
   }
 
   if (!dashUrl) {
-    return <div>Loading Dash app...</div>;
+    return <LoadingIndicator fullScreen message="Loading dashboard..." />;
   }
 
   return (

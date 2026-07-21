@@ -9,6 +9,7 @@ import FlagIcon from "@mui/icons-material/Flag";
 import SupervisedUserCircleIcon from "@mui/icons-material/SupervisedUserCircle";
 import { useAuth } from "../context/AuthContext";
 import newBG from "../assets/vertical_bar_bg.jpg";
+import LoadingIndicator from "../components/LoadingIndicator";
 
 const DashEmbed = () => {
   const { user } = useAuth();
@@ -105,7 +106,7 @@ const DashEmbed = () => {
   }
 
   if (!dashUrl) {
-    return <div>Loading Dash app...</div>;
+    return <LoadingIndicator fullScreen message="Loading dashboard..." />;
   }
 
   const CustomTooltip = styled(({ className, ...props }) => (
