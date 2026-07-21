@@ -29,6 +29,7 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import AddIcon from "@mui/icons-material/Add";
 import ErrorIcon from "@mui/icons-material/Error";
 import { toast } from "react-hot-toast";
+import EmptyState from "../components/EmptyState";
 
 const ManageProgram = () => {
   const [colleges, setColleges] = useState([]);
@@ -453,7 +454,20 @@ const ManageProgram = () => {
                       }}
                     >
                       {loading ? (
-                        <Typography>Loading users...</Typography>
+                        <Typography>Loading programs...</Typography>
+                      ) : filteredProgram.length === 0 ? (
+                        <EmptyState
+                          title={
+                            programs.length === 0
+                              ? "No programs yet"
+                              : "No programs match your filters"
+                          }
+                          description={
+                            programs.length === 0
+                              ? "Programs you add will appear here."
+                              : "Try adjusting your search or filters to find what you're looking for."
+                          }
+                        />
                       ) : (
                         <Box sx={{ flex: 1, overflow: "hidden" }}>
                           <Virtuoso

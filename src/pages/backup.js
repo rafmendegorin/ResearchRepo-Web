@@ -36,6 +36,7 @@ import WarningIcon from "@mui/icons-material/Warning";
 import PriorityHighIcon from "@mui/icons-material/PriorityHigh";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import FileCopyIcon from "@mui/icons-material/FileCopy";
+import EmptyState from "../components/EmptyState";
 
 const Backup = () => {
   const navigate = useNavigate();
@@ -586,6 +587,19 @@ const Backup = () => {
               <Box sx={{ display: "flex", justifyContent: "center", p: 3 }}>
                 <CircularProgress />
               </Box>
+            ) : filteredBackups.length === 0 ? (
+              <EmptyState
+                title={
+                  backups.length === 0
+                    ? "No backups yet"
+                    : "No backups match your search"
+                }
+                description={
+                  backups.length === 0
+                    ? "Backups you create will appear here."
+                    : "Try a different search term."
+                }
+              />
             ) : (
               <Box sx={{ flex: 1, overflow: "hidden" }}>
                 <Virtuoso

@@ -20,6 +20,7 @@ import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import api from "../services/api";
 import { Virtuoso } from "react-virtuoso";
 import HeaderWithBackButton from "../components/Header";
+import EmptyState from "../components/EmptyState";
 
 const DisplayAuditLog = () => {
   const navigate = useNavigate();
@@ -546,6 +547,19 @@ const DisplayAuditLog = () => {
                       >
                         {loading ? (
                           <Typography>Loading...</Typography>
+                        ) : filteredAuditLogs.length === 0 ? (
+                          <EmptyState
+                            title={
+                              logs.length === 0
+                                ? "No audit logs yet"
+                                : "No logs match your filters"
+                            }
+                            description={
+                              logs.length === 0
+                                ? "System activity will be recorded here."
+                                : "Try adjusting your search or filters to find what you're looking for."
+                            }
+                          />
                         ) : (
                           <>
                             {/* Table Header */}

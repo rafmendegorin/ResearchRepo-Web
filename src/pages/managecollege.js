@@ -23,6 +23,7 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import ErrorIcon from "@mui/icons-material/Error";
 import AddIcon from "@mui/icons-material/Add";
 import { toast } from "react-hot-toast";
+import EmptyState from "../components/EmptyState";
 
 const ManageCollege = () => {
   const [colleges, setColleges] = useState([]);
@@ -347,7 +348,20 @@ const ManageCollege = () => {
               }}
             >
               {loading ? (
-                <Typography>Loading users...</Typography>
+                <Typography>Loading colleges...</Typography>
+              ) : filteredCollege.length === 0 ? (
+                <EmptyState
+                  title={
+                    colleges.length === 0
+                      ? "No colleges yet"
+                      : "No colleges match your search"
+                  }
+                  description={
+                    colleges.length === 0
+                      ? "Colleges you add will appear here."
+                      : "Try a different search term."
+                  }
+                />
               ) : (
                 <Box sx={{ flex: 1, overflow: "hidden" }}>
                   <Virtuoso

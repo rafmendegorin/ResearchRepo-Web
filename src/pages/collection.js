@@ -30,6 +30,7 @@ import HeaderWithBackButton from "../components/Header";
 import AddIcon from "@mui/icons-material/Add";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import BulkUploadPaperModal from "../components/bulkuploadpapermodal";
+import EmptyState from "../components/EmptyState";
 
 // Debounce function to limit rapid state updates
 const useDebounce = (value, delay) => {
@@ -945,6 +946,19 @@ const Collection = () => {
                       <Box sx={{ flex: 1, overflow: "hidden" }}>
                         {loading ? (
                           <Typography>Loading...</Typography>
+                        ) : filteredResearch.length === 0 ? (
+                          <EmptyState
+                            title={
+                              research.length === 0
+                                ? "No research papers yet"
+                                : "No papers match your filters"
+                            }
+                            description={
+                              research.length === 0
+                                ? "Papers you add will appear here."
+                                : "Try adjusting your search or filters to find what you're looking for."
+                            }
+                          />
                         ) : (
                           <Virtuoso
                             style={{ height: "100%" }}

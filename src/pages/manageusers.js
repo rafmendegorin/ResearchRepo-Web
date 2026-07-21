@@ -47,6 +47,7 @@ import ArchiveIcon from "@mui/icons-material/Archive";
 import PriorityHighIcon from "@mui/icons-material/PriorityHigh";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import WarningIcon from "@mui/icons-material/Warning";
+import EmptyState from "../components/EmptyState";
 
 const ManageUsers = () => {
   const [users, setUsers] = useState([]);
@@ -759,6 +760,19 @@ const ManageUsers = () => {
                 <Box sx={{ display: "flex", justifyContent: "center" }}>
                   <Typography>Loading users...</Typography>
                 </Box>
+              ) : filteredUsers.length === 0 ? (
+                <EmptyState
+                  title={
+                    users.length === 0
+                      ? "No users yet"
+                      : "No users match your search"
+                  }
+                  description={
+                    users.length === 0
+                      ? "Users you add will appear here."
+                      : "Try a different search term."
+                  }
+                />
               ) : (
                 <Box sx={{ flex: 1, overflow: "hidden" }}>
                   <Virtuoso
