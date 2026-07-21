@@ -31,6 +31,7 @@ import { filterCache, fetchAndCacheFilterData } from "../utils/filterCache";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import HeaderWithBackButton from "../components/Header";
 import { useAuth } from "../context/AuthContext";
+import EmptyState from "../components/EmptyState";
 
 // First, define the useDebounce hook
 const useDebounce = (value, delay) => {
@@ -956,6 +957,19 @@ const ResearchTracking = () => {
                   <Box sx={{ flex: 1, overflow: "hidden" }}>
                     {loading ? (
                       <Typography>Loading...</Typography>
+                    ) : filteredResearch.length === 0 ? (
+                      <EmptyState
+                        title={
+                          research.length === 0
+                            ? "No research papers yet"
+                            : "No papers match your filters"
+                        }
+                        description={
+                          research.length === 0
+                            ? "Papers you add will appear here."
+                            : "Try adjusting your search or filters to find what you're looking for."
+                        }
+                      />
                     ) : (
                       <Box
                         sx={{

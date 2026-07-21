@@ -22,6 +22,7 @@ import api from "../services/api";
 import { Virtuoso } from "react-virtuoso";
 import AddPaperModal from "../components/addpapermodal";
 import { useModalContext } from "../context/modalcontext";
+import EmptyState from "../components/EmptyState";
 
 const ManagePapers = () => {
   const navigate = useNavigate();
@@ -565,8 +566,19 @@ const ManagePapers = () => {
                   >
                     {loading ? (
                       <Typography>Loading...</Typography>
-                    ) : research.length === 0 ? (
-                      <Typography>No research papers found.</Typography>
+                    ) : filteredResearch.length === 0 ? (
+                      <EmptyState
+                        title={
+                          research.length === 0
+                            ? "No research papers yet"
+                            : "No papers match your filters"
+                        }
+                        description={
+                          research.length === 0
+                            ? "Papers you add will appear here."
+                            : "Try adjusting your search or filters to find what you're looking for."
+                        }
+                      />
                     ) : (
                       <>
                         <Box sx={{ flex: 1, overflow: "hidden" }}>
