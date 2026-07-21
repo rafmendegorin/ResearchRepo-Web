@@ -28,6 +28,7 @@ import HeaderWithBackButton from "../components/Header";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import AddIcon from "@mui/icons-material/Add";
 import ErrorIcon from "@mui/icons-material/Error";
+import LoadingIndicator from "../components/LoadingIndicator";
 import { toast } from "react-hot-toast";
 
 const ManageProgram = () => {
@@ -453,7 +454,7 @@ const ManageProgram = () => {
                       }}
                     >
                       {loading ? (
-                        <Typography>Loading users...</Typography>
+                        <LoadingIndicator message="Loading programs..." />
                       ) : (
                         <Box sx={{ flex: 1, overflow: "hidden" }}>
                           <Virtuoso

@@ -47,6 +47,7 @@ import ArchiveIcon from "@mui/icons-material/Archive";
 import PriorityHighIcon from "@mui/icons-material/PriorityHigh";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import WarningIcon from "@mui/icons-material/Warning";
+import LoadingIndicator from "../components/LoadingIndicator";
 
 const ManageUsers = () => {
   const [users, setUsers] = useState([]);
@@ -757,7 +758,7 @@ const ManageUsers = () => {
             >
               {loading ? (
                 <Box sx={{ display: "flex", justifyContent: "center" }}>
-                  <Typography>Loading users...</Typography>
+                  <LoadingIndicator message="Loading users..." />
                 </Box>
               ) : (
                 <Box sx={{ flex: 1, overflow: "hidden" }}>

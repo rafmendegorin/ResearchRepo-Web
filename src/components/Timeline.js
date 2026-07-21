@@ -7,6 +7,7 @@ import TimelineContent from "@mui/lab/TimelineContent";
 import TimelineDot from "@mui/lab/TimelineDot";
 import { Box } from "@mui/material";
 import api from "../services/api";
+import LoadingIndicator from "./LoadingIndicator";
 
 export default function DynamicTimeline({ researchId, refresh }) {
   const [events, setEvents] = useState([]);
@@ -37,7 +38,8 @@ export default function DynamicTimeline({ researchId, refresh }) {
     }
   }, [researchId, refresh]); // Added refresh to dependencies
 
-  if (loading) return <div>Loading...</div>;
+  if (loading)
+    return <LoadingIndicator message="Loading timeline..." size={28} minHeight="80px" />;
   if (error) return <div>Error: {error}</div>;
 
   // Render the Timeline component when data is available

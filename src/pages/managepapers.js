@@ -22,6 +22,7 @@ import api from "../services/api";
 import { Virtuoso } from "react-virtuoso";
 import AddPaperModal from "../components/addpapermodal";
 import { useModalContext } from "../context/modalcontext";
+import LoadingIndicator from "../components/LoadingIndicator";
 
 const ManagePapers = () => {
   const navigate = useNavigate();
@@ -564,7 +565,7 @@ const ManagePapers = () => {
                     }}
                   >
                     {loading ? (
-                      <Typography>Loading...</Typography>
+                      <LoadingIndicator message="Loading research..." />
                     ) : research.length === 0 ? (
                       <Typography>No research papers found.</Typography>
                     ) : (

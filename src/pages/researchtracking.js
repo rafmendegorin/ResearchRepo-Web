@@ -23,6 +23,7 @@ import {
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import homeBg from "../assets/home_bg.png";
+import LoadingIndicator from "../components/LoadingIndicator";
 import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import { Search, Update } from "@mui/icons-material";
 import { Virtuoso } from "react-virtuoso";
@@ -955,7 +956,7 @@ const ResearchTracking = () => {
                 >
                   <Box sx={{ flex: 1, overflow: "hidden" }}>
                     {loading ? (
-                      <Typography>Loading...</Typography>
+                      <LoadingIndicator message="Loading research..." />
                     ) : (
                       <Box
                         sx={{
